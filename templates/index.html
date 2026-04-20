@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventory Manager</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #f0f2f5;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero {
+        text-align: center;
+        margin-bottom: 48px;
+      }
+      .hero h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #1a1f36;
+      }
+      .hero h1 span {
+        color: #4f8ef7;
+      }
+      .hero p {
+        font-size: 16px;
+        color: #888;
+        margin-top: 10px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        width: 100%;
+        max-width: 860px;
+        padding: 0 24px;
+      }
+      .card {
+        background: #fff;
+        border-radius: 16px;
+        border: 1px solid #e8ecf2;
+        padding: 32px 24px;
+        text-align: center;
+        text-decoration: none;
+        color: #1a1f36;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      }
+      .card .icon {
+        font-size: 36px;
+        margin-bottom: 16px;
+      }
+      .card h2 {
+        font-size: 17px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      .card p {
+        font-size: 13px;
+        color: #888;
+        line-height: 1.5;
+      }
+      .card.blue {
+        border-top: 4px solid #4f8ef7;
+      }
+      .card.green {
+        border-top: 4px solid #27ae60;
+      }
+      .card.amber {
+        border-top: 4px solid #e67e22;
+      }
+      .card.red {
+        border-top: 4px solid #e74c3c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <h1>Inventory <span>Manager</span></h1>
+      <p>Select an operation to get started</p>
+    </div>
+
+    <div class="cards">
+      <a href="/products/create" class="card green">
+        <div class="icon">➕</div>
+        <h2>Create Product</h2>
+        <p>Add a new product to the inventory</p>
+      </a>
+
+      <a href="/products" class="card blue">
+        <div class="icon">📦</div>
+        <h2>View All Products</h2>
+        <p>Browse and manage all inventory items</p>
+      </a>
+
+      <a href="/products" class="card amber">
+        <div class="icon">✏️</div>
+        <h2>Update Product</h2>
+        <p>Edit a product's name, price or quantity</p>
+      </a>
+
+      <a href="/products" class="card red">
+        <div class="icon">🗑️</div>
+        <h2>Delete Product</h2>
+        <p>Remove a product from the inventory</p>
+      </a>
+    </div>
+  </body>
+</html>

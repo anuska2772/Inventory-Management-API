@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ product.prod_name }}</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #f0f2f5;
+        min-height: 100vh;
+      }
+      nav {
+        background: #1a1f36;
+        padding: 0 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 60px;
+      }
+      nav .brand {
+        color: #fff;
+        font-size: 18px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      nav .brand span {
+        color: #4f8ef7;
+      }
+      nav a {
+        color: #aab0cc;
+        font-size: 14px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+      }
+      nav a:hover {
+        background: #2a3050;
+        color: #fff;
+      }
+      .container {
+        max-width: 600px;
+        margin: 48px auto;
+        padding: 0 32px;
+      }
+      .card {
+        background: #fff;
+        border-radius: 14px;
+        border: 1px solid #e8ecf2;
+        padding: 36px;
+      }
+      .prod-id {
+        font-size: 13px;
+        color: #aaa;
+        margin-bottom: 8px;
+      }
+      h1 {
+        font-size: 26px;
+        font-weight: 700;
+        color: #1a1f36;
+        margin-bottom: 24px;
+      }
+      .detail-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 14px 0;
+        border-bottom: 1px solid #f2f4f8;
+        font-size: 15px;
+      }
+      .detail-row:last-of-type {
+        border-bottom: none;
+      }
+      .detail-row .label {
+        color: #888;
+      }
+      .detail-row .value {
+        font-weight: 600;
+        color: #1a1f36;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .bg-green {
+        background: #eafaf1;
+        color: #1e8449;
+      }
+      .bg-amber {
+        background: #fef9e7;
+        color: #b7770d;
+      }
+      .bg-red {
+        background: #fdedec;
+        color: #c0392b;
+      }
+      .btn-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .btn {
+        padding: 11px 22px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-block;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .btn-blue {
+        background: #4f8ef7;
+        color: #fff;
+      }
+      .btn-blue:hover {
+        background: #3a7ee0;
+      }
+      .btn-red {
+        background: #e74c3c;
+        color: #fff;
+      }
+      .btn-red:hover {
+        background: #c0392b;
+      }
+      .btn-ghost {
+        background: #f0f2f5;
+        color: #555;
+        border: 1.5px solid #dde2ec;
+      }
+      .btn-ghost:hover {
+        background: #e4e8f0;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="/" class="brand">Inventory <span>Manager</span></a>
+      <a href="/products">← All Products</a>
+    </nav>
+
+    <div class="container">
+      <div class="card">
+        <div class="prod-id">Product #{{ product.prod_id }}</div>
+        <h1>{{ product.prod_name }}</h1>
+
+        <div class="detail-row">
+          <span class="label">Quantity</span>
+          <span class="value">{{ product.quantity }} units</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Price</span>
+          <span class="value">₹{{ "%.2f"|format(product.prod_price) }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Stock Status</span>
+          <span class="value">
+            {% if product.quantity == 0 %}
+            <span class="badge bg-red">Out of stock</span>
+            {% elif product.quantity < 10 %}
+            <span class="badge bg-amber">Low stock</span>
+            {% else %}
+            <span class="badge bg-green">In stock</span>
+            {% endif %}
+          </span>
+        </div>
+
+        <div class="btn-row">
+          <a href="/products/{{ product.prod_id }}/edit" class="btn btn-blue"
+            >Edit Product</a
+          >
+          <a href="/products/{{ product.prod_id }}/delete" class="btn btn-red"
+            >Delete Product</a
+          >
+          <a href="/products" class="btn btn-ghost">Back to List</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

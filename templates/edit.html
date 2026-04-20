@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit {{ product.prod_name }}</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #f0f2f5;
+        min-height: 100vh;
+      }
+      nav {
+        background: #1a1f36;
+        padding: 0 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 60px;
+      }
+      nav .brand {
+        color: #fff;
+        font-size: 18px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      nav .brand span {
+        color: #4f8ef7;
+      }
+      nav a {
+        color: #aab0cc;
+        font-size: 14px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+      }
+      nav a:hover {
+        background: #2a3050;
+        color: #fff;
+      }
+      .container {
+        max-width: 560px;
+        margin: 48px auto;
+        padding: 0 32px;
+      }
+      h1 {
+        font-size: 22px;
+        font-weight: 600;
+        color: #1a1f36;
+        margin-bottom: 4px;
+      }
+      .sub {
+        font-size: 13px;
+        color: #aaa;
+        margin-bottom: 24px;
+      }
+      .card {
+        background: #fff;
+        border-radius: 14px;
+        border: 1px solid #e8ecf2;
+        padding: 32px;
+      }
+      .fg {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 18px;
+      }
+      .fg label {
+        font-size: 13px;
+        font-weight: 500;
+        color: #555;
+      }
+      .fg input {
+        padding: 11px 14px;
+        border: 1.5px solid #dde2ec;
+        border-radius: 9px;
+        font-size: 14px;
+        font-family: inherit;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .fg input:focus {
+        border-color: #4f8ef7;
+        box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.12);
+      }
+      .btn-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .btn {
+        padding: 11px 22px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        border: none;
+        font-family: inherit;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-blue {
+        background: #4f8ef7;
+        color: #fff;
+      }
+      .btn-blue:hover {
+        background: #3a7ee0;
+      }
+      .btn-ghost {
+        background: #f0f2f5;
+        color: #555;
+        border: 1.5px solid #dde2ec;
+      }
+      .btn-ghost:hover {
+        background: #e4e8f0;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="/" class="brand">Inventory <span>Manager</span></a>
+      <a href="/products">← All Products</a>
+    </nav>
+
+    <div class="container">
+      <h1>Edit Product</h1>
+      <div class="sub">
+        Editing: #{{ product.prod_id }} — {{ product.prod_name }}
+      </div>
+      <div class="card">
+        <form method="POST" action="/products/{{ product.prod_id }}/edit">
+          <div class="fg">
+            <label>Product Name</label>
+            <input
+              type="text"
+              name="prod_name"
+              value="{{ product.prod_name }}"
+              required
+            />
+          </div>
+          <div class="fg">
+            <label>Quantity</label>
+            <input
+              type="number"
+              name="quantity"
+              value="{{ product.quantity }}"
+              min="0"
+              required
+            />
+          </div>
+          <div class="fg">
+            <label>Price (₹)</label>
+            <input
+              type="number"
+              name="prod_price"
+              value="{{ product.prod_price }}"
+              min="0"
+              step="0.01"
+              required
+            />
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-blue">Save Changes</button>
+            <a href="/products" class="btn btn-ghost">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

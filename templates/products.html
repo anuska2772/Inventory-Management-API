@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Products</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #f0f2f5;
+        min-height: 100vh;
+      }
+      nav {
+        background: #1a1f36;
+        padding: 0 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 60px;
+      }
+      nav .brand {
+        color: #fff;
+        font-size: 18px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      nav .brand span {
+        color: #4f8ef7;
+      }
+      nav a {
+        color: #aab0cc;
+        font-size: 14px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+      nav a:hover {
+        background: #2a3050;
+        color: #fff;
+      }
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 36px 32px;
+      }
+      .top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+      h1 {
+        font-size: 22px;
+        font-weight: 600;
+        color: #1a1f36;
+      }
+      .btn {
+        padding: 10px 20px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        border: none;
+        font-family: inherit;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-green {
+        background: #27ae60;
+        color: #fff;
+      }
+      .btn-green:hover {
+        background: #219a52;
+      }
+      .btn-blue {
+        background: #4f8ef7;
+        color: #fff;
+      }
+      .btn-blue:hover {
+        background: #3a7ee0;
+      }
+      .btn-red {
+        background: #e74c3c;
+        color: #fff;
+      }
+      .btn-red:hover {
+        background: #c0392b;
+      }
+      .card {
+        background: #fff;
+        border-radius: 14px;
+        border: 1px solid #e8ecf2;
+        overflow: hidden;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      thead {
+        background: #f7f9fc;
+      }
+      thead th {
+        padding: 12px 18px;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 600;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        border-bottom: 1.5px solid #e8ecf2;
+      }
+      tbody tr {
+        border-bottom: 1px solid #f2f4f8;
+        transition: background 0.15s;
+      }
+      tbody tr:hover {
+        background: #fafbff;
+      }
+      tbody tr:last-child {
+        border-bottom: none;
+      }
+      tbody td {
+        padding: 14px 18px;
+        color: #333;
+      }
+      .badge {
+        display: inline-block;
+        padding: 3px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .bg-green {
+        background: #eafaf1;
+        color: #1e8449;
+      }
+      .bg-amber {
+        background: #fef9e7;
+        color: #b7770d;
+      }
+      .bg-red {
+        background: #fdedec;
+        color: #c0392b;
+      }
+      .action-btns {
+        display: flex;
+        gap: 8px;
+      }
+      .empty {
+        text-align: center;
+        padding: 48px;
+        color: #bbb;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="/" class="brand">Inventory <span>Manager</span></a>
+      <a href="/">← Home</a>
+    </nav>
+
+    <div class="container">
+      <div class="top-row">
+        <h1>All Products</h1>
+        <a href="/products/create" class="btn btn-green">+ Add New Product</a>
+      </div>
+
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Product Name</th>
+              <th>Quantity</th>
+              <th>Price (₹)</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if products %} {% for p in products %}
+            <tr>
+              <td style="color: #999">#{{ p.prod_id }}</td>
+              <td>
+                <a
+                  href="/products/{{ p.prod_id }}"
+                  style="
+                    color: #4f8ef7;
+                    text-decoration: none;
+                    font-weight: 600;
+                  "
+                  >{{ p.prod_name }}</a
+                >
+              </td>
+              <td>{{ p.quantity }}</td>
+              <td>₹{{ "%.2f"|format(p.prod_price) }}</td>
+              <td>
+                {% if p.quantity == 0 %}
+                <span class="badge bg-red">Out of stock</span>
+                {% elif p.quantity < 10 %}
+                <span class="badge bg-amber">Low stock</span>
+                {% else %}
+                <span class="badge bg-green">In stock</span>
+                {% endif %}
+              </td>
+              <td>
+                <div class="action-btns">
+                  <a
+                    href="/products/{{ p.prod_id }}/edit"
+                    class="btn btn-blue"
+                    style="padding: 7px 14px; font-size: 13px"
+                    >Edit</a
+                  >
+                  <a
+                    href="/products/{{ p.prod_id }}/delete"
+                    class="btn btn-red"
+                    style="padding: 7px 14px; font-size: 13px"
+                    >Delete</a
+                  >
+                </div>
+              </td>
+            </tr>
+            {% endfor %} {% else %}
+            <tr>
+              <td colspan="6" class="empty">
+                No products yet. <a href="/products/create">Add one!</a>
+              </td>
+            </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>
