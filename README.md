@@ -1,4 +1,4 @@
-# Inventory Management System
+# Inventory Management API
 
 ## Overview
 
@@ -48,7 +48,7 @@ inventory-management-system/
 ### 1. Clone the repository
 
 ```id="4rsyij"
-git clone <your-repository-link>
+git clone https://github.com/anuska2772/Inventory-Management-API.git
 cd inventory-management-system
 ```
 
@@ -195,3 +195,4 @@ pytest
 ## Author
 
 Anuska Chatterjee
+GitHub Link: https://github.com/anuska2772
